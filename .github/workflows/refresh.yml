@@ -1,0 +1,52 @@
+name: Refresh ARTEX IOCs
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh.yml'
+      - '*.py'
+      - 'reports.json'
+      - 'requirements.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artex-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned parsers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Test feed safeguards
+        run: python -B -m unittest -v
+      - name: Collect public reports and validate indicators
+        run: python -B refresh.py --write
+      - name: Publish changes to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- artex_iocs.csv sources.csv coverage.json
+          if git diff --cached --quiet; then
+            echo "No publication changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh ARTEX evidence and coverage ($(date -u +%F))"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
