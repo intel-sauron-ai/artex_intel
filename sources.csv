@@ -73,3 +73,4 @@ TD26,Via ThreatDefence | Threat Landscape,https://threatlandscape.io/blog/antifo
 TD27,Via ThreatDefence | ThreatDefence review of the AntiFox source code,https://github.com/AntiFox-AI/antifox,2,2
 TD28,Via ThreatDefence | ThreatDefence review of open container registries in internet scan data,https://github.com/ThreatDefence/agentic-attack-detections/tree/main/behaviors,0,1
 TD29,Via ThreatDefence | Microsoft Threat Intelligence,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/,21,6
+PAN_0A9E159BEEB6,PAN | ARTEX report,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt,4,0

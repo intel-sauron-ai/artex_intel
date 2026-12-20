@@ -1,0 +1,43 @@
+{
+  "checked_utc": "2026-12-20",
+  "failed": {},
+  "observations": {
+    "AHN": 20,
+    "AWS": 20,
+    "AWS_7F986C26D82C": 0,
+    "CS": 10,
+    "CTU": 5,
+    "CW": 11,
+    "FBI": 24,
+    "FIN": 8,
+    "IIS": 11,
+    "INF": 8,
+    "MS_A8F80B84465A": 0,
+    "NVISO_7941971BF34D": 0,
+    "PAN": 4,
+    "PAN_0A9E159BEEB6": 4,
+    "PSA": 102,
+    "RL": 3096,
+    "S10": 5,
+    "S3": 11,
+    "S4": 74,
+    "S6": 11,
+    "S7": 5,
+    "S9": 6,
+    "SIG": 307,
+    "SOP": 0,
+    "SOP_1B3B7DF37D0E": 0,
+    "TAL": 2546,
+    "TD": 286,
+    "VP": 9,
+    "WIZ": 25,
+    "ZGLOBAL": 9
+  },
+  "overdue": 3,
+  "priorities": {
+    "P1": 26,
+    "P2": 206,
+    "P3": 3304
+  },
+  "unique": 3536
+}
