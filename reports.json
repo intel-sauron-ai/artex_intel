@@ -1,0 +1,21 @@
+{
+  "FBI": "https://www.ic3.gov/CSA/2026/261113.pdf",
+  "PSA": "https://www.ic3.gov/PSA/2026/PSA261205",
+  "S3": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
+  "S6": "https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/",
+  "S7": "https://bitrise.io/artex-incident-report",
+  "S10": "https://dosu.dev/security/incident-2026-11-02",
+  "CTU": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign",
+  "CS": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+  "VP": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+  "CW": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+  "FIN": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
+  "AWS": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
+  "IIS": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "AHN": "https://asec.ahnlab.com/en/95845/",
+  "WIZ": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+  "INF": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+  "S4": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
+  "ZGLOBAL": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign",
+  "SOP": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+}

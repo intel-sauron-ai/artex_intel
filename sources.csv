@@ -1,0 +1,75 @@
+id,description,url,lookup_values,context_values
+ASD,ASD ACSC | AI-enabled offensive security tools and behavioural detection,https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools,0,0
+ACSC,ASD ACSC | Critical .NET Framework alert,https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework,0,0
+FBI,FBI FLASH 20261113-001 | ARTEX,https://www.ic3.gov/CSA/2026/261113.pdf,31,0
+MS,Microsoft | Defending against ARTEX,https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/,2,0
+CW,Microsoft | Storm-0940 and ConnectWise,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,14,0
+FIN,Microsoft | Storm-3358 and WISP,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,8,0
+IIS,"Microsoft | IIS, NemesIIS, ARTEX observations and separate worm",https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/,11,0
+GTIG,Google Threat Intelligence Group and Mandiant | ARTEX investigations,https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks,0,1
+SOP,Sophos X-Ops | Detection artefacts and signature IDs,https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai,0,9
+CTU,Sophos CTU | Financial campaign and AdaptixC2,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign,5,0
+CP,Check Point Research | Criminal campaigns,https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/,0,0
+AWS,Datadog Security Labs | CloudTrail and AWS,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,20,0
+ZS,Zscaler | Korean financial sector,https://www.zscaler.com/blogs/security-research/threat-actor-abuses-agentic-ai-pentesting-framework-target-south-korean,4,0
+CS,CrowdStrike | Korean finance infrastructure,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/,10,0
+VP,CrowdStrike | Vapor Panda and BLOODALCHEMY,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,9,2
+WIZ,Wiz | IT vendor targeting and service clients,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,25,0
+CENS,"Censys | Hosting study, includes ancillary tooling",https://www.censys.com/blog/artex-agentic-asbestos/,0,0
+U42,Unit 42 | API workflows,https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/,0,0
+INF,Infrawatch | US government IIS campaign,https://infrawatch.com/blog/artex-us-government-servers-nemesiis,8,11
+AHN,AhnLab ASEC | Staging indicators and separate controlled demonstration,https://asec.ahnlab.com/en/95845/,20,0
+ACLOUD,ASD ACSC | Supply chain and cloud risks,https://www.cyber.gov.au/blog/ai-enabled-attacks-highlight-supply-chain-and-cloud-security-risks,0,0
+CA,Canadian Centre for Cyber Security | Automated tools,https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks,0,0
+CISA,CISA | Defending against AOFs,https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks,0,0
+NCSC,UK NCSC | Agentic defence,https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks,0,0
+ZGLOBAL,Zscaler | Global campaign,https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign,9,0
+S1,ThreatDefence | Detection research,https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting,0,0
+S2,ThreatDefence | Source signatures,https://threatdefence.com/article/artex-source-code-signals-deep-hunting,0,0
+S3,Amazon Threat Intelligence | AI applications and campaign records,https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/,11,0
+S4,Wiz | Multi-framework cloud activity,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,74,0
+S5,ReversingLabs | Infrastructure study,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks,0,0
+S6,NVISO | ZQAgent,https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/,11,1
+S7,Bitrise | Incident timeline,https://bitrise.io/artex-incident-report,5,0
+S8,Café Security Research | Framework study,https://research.cafesecurity.com/artex/study/,0,0
+S9,"Café Security Research | Indicator CSV, CC BY 4.0, selected values normalised",https://research.cafesecurity.com/artex/indicators/,6,0
+S10,Dosu | November incident,https://dosu.dev/security/incident-2026-11-02,5,2
+PSA,FBI PSA I-120526-PSA | Mixed-framework activity,https://www.ic3.gov/PSA/2026/PSA261205,102,0
+SIG,"CISA Sigma 261455 r1v1 | TLP CLEAR, test status",https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,310,146
+TD,"ThreatDefence | ARTEX-tagged rows, MIT licence",https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv,0,0
+TAL,Cisco Talos | Historical ARTEX addresses,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,2546,0
+RL,ReversingLabs | Aggregated historical IP list,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,3096,0
+PAN,Unit 42 | API and identity investigation indicators,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt,11,10
+ATTACK,MITRE ATT&CK Enterprise 20.1 | Technique validation,https://github.com/mitre-attack/attack-stix-data/tree/master/enterprise-attack,0,0
+ATLAS,MITRE ATLAS 2026.11 | Contextual AI techniques,https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.11.yaml,0,0
+SPL,Splunk Enterprise | tstats reference,https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/tstats,0,0
+AMZ,AWS | Detection guidance,https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/,0,0
+TD01,Via ThreatDefence | Datadog Security Labs,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,20,4
+TD02,Via ThreatDefence | First-hand edge (CDN and WAF) logs reported in issue 120,https://github.com/ThreatDefence/agentic-attack-detections/issues/120,1,1
+TD03,Via ThreatDefence | Dragos,https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens,2,0
+TD04,Via ThreatDefence | ExtraHop,https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework,3,3
+TD05,Via ThreatDefence | ReversingLabs,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks,24,4
+TD06,Via ThreatDefence | Unit 42,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt,1,0
+TD07,Via ThreatDefence | Eye Security,https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/,1,6
+TD08,Via ThreatDefence | MalwareMustDie MMD-072-2026,https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html,8,0
+TD09,Via ThreatDefence | Wiz Research,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,4,4
+TD10,Via ThreatDefence | Microsoft,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,7,0
+TD11,Via ThreatDefence | Google Threat Intelligence Group,https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks,1,5
+TD12,Via ThreatDefence | CrowdStrike,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,9,4
+TD13,"Via ThreatDefence | BadByte, via e2e-assure",https://e2e-assure.com/guide/artex-attacks,1,3
+TD14,Via ThreatDefence | Censys,https://censys.com/blog/artex-agentic-asbestos/,1,3
+TD15,Via ThreatDefence | CrowdStrike,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/,10,0
+TD16,Via ThreatDefence | Microsoft,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,8,0
+TD17,Via ThreatDefence | FBI FLASH-20261113-001,https://www.ic3.gov/CSA/2026/261113.pdf,5,0
+TD18,Via ThreatDefence | ThreatDefence,https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting,13,6
+TD19,Via ThreatDefence | Cisco Talos and ReversingLabs,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,13,1
+TD20,Via ThreatDefence | Fortinet,https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers,7,3
+TD21,Via ThreatDefence | ThreatDefence review of the ARTEX source code,https://github.com/BaaRai/ARTEX,3,33
+TD22,Via ThreatDefence | FBI PSA I-120526-PSA,https://www.ic3.gov/PSA/2026/PSA261205,103,0
+TD23,Via ThreatDefence | ThreatDefence review of the ARTEX Global Edition source code,https://github.com/jiwoochris/artex-global/blob/06b36d7219244c5e2b6467394f60eca160c785cf/agent/prompt.go#L80-L92,0,1
+TD24,Via ThreatDefence | RST Cloud,https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/,3,0
+TD25,Via ThreatDefence | Arctic Wolf Labs,https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md,5,6
+TD26,Via ThreatDefence | Threat Landscape,https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets,13,1
+TD27,Via ThreatDefence | ThreatDefence review of the AntiFox source code,https://github.com/AntiFox-AI/antifox,2,2
+TD28,Via ThreatDefence | ThreatDefence review of open container registries in internet scan data,https://github.com/ThreatDefence/agentic-attack-detections/tree/main/behaviors,0,1
+TD29,Via ThreatDefence | Microsoft Threat Intelligence,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/,21,6
