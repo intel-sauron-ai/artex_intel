@@ -1,7 +1,9 @@
 {
   "checked_utc": "2026-12-22",
   "failed": {
-    "PAN_7A6C68D5289B": "ValueError"
+    "index_PAN": "HTTPError 403",
+    "index_SIG": "HTTPError 403",
+    "index_TAL": "HTTPError 403"
   },
   "observations": {
     "AHN": 20,
@@ -19,7 +21,6 @@
     "MS_A8F80B84465A": 0,
     "NVISO_7941971BF34D": 0,
     "PAN": 4,
-    "PAN_0A9E159BEEB6": 4,
     "PSA": 102,
     "RL": 3096,
     "S10": 5,
