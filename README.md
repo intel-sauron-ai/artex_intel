@@ -2,7 +2,7 @@
 
 [![Refresh ARTEX IOCs](https://github.com/intel-sauron-ai/artex_intel/actions/workflows/refresh.yml/badge.svg)](https://github.com/intel-sauron-ai/artex_intel/actions/workflows/refresh.yml)
 
-[Download the live CSV](https://raw.githubusercontent.com/intel-sauron-ai/artex_intel/main/artex_iocs.csv) · [Review sources](sources.csv) · [Check runs](https://github.com/intel-sauron-ai/artex_intel/actions/workflows/refresh.yml)
+[Download the live CSV](https://raw.githubusercontent.com/intel-sauron-ai/artex_intel/main/artex_iocs.csv) · [Review sources](sources.csv) · [Check runs](https://github.com/intel-sauron-ai/artex_intel/actions/workflows/refresh.yml) · [Latest collection results](coverage.json)
 
 This public lookup contains exact values from reporting on ARTEX, related tools and associated campaigns. A match is a lead for investigation. Some entries describe shared infrastructure, legitimate clients or historical addresses. **Do not use the full feed as a blocklist.**
 
@@ -35,12 +35,16 @@ Use D (`context`) as a description and G (`source_url`) as an external reference
 
 GitHub Actions runs on a hosted runner at 00:17, 06:17, 12:17 and 18:17 UTC. The actual start can vary with runner availability. A maintainer can also use **Actions → Refresh ARTEX IOCs → Run workflow**.
 
-* The starting snapshot on 20 December 2026 contained 3,536 keys. The job reads 19 [public reports](reports.json) and six structured sources, including ThreatDefence, CISA, Unit 42, Cisco Talos, ReversingLabs and Café Security Research.
-* It also looks for ARTEX reports in three publisher repositories and the Microsoft Security, AWS Security, Sophos and NVISO RSS feeds. New blog posts require a recognizable IOC section with typed table entries. This is selective collection. It cannot cover every article or document format.
+The [collection report](coverage.json) records each published check in UTC. Look at `checked_at_utc` for when the job finished collecting, `last_row_update` for the date of the most recent change to the lookup and `added` and `enriched` for changes in that run. A successful job with `collection_status` set to `partial` has skipped one or more inputs. See `failed` and the Actions summary for details.
+
+* The 20 December 2026 baseline contained 3,536 keys. The job reads 19 [original public reports](reports.json), six structured sources and nine additional reports and datasets from VulnCheck, Previdian, Reco, eSentire, Darktrace, WorkOS and Wiz.
+* The collector also discovers reports in the Unit 42, Talos and CISA repositories. If a GitHub index is unavailable, it reads the filenames in the publisher's public archive without extracting its contents. Unit 42 reports can contain both plain lists and typed sections.
+* It checks seven RSS feeds for new ARTEX reporting from Microsoft Security, AWS Security, Sophos, NVISO, Reco, Darktrace and Previdian. Only supported IOC sections and exact values are imported. An article with no recognized indicators may contribute zero rows. Multiple publications can describe the same evidence.
+* Mixed-framework datasets require explicit ARTEX references. The VulnCheck parser skips entries marked as shared egress or Tor exits. The WorkOS bulletin describes a research incident. Only the exact client strings from its table are used.
 * The job only requests publisher resources. Indicator values and upstream citations in downloaded data are never followed. Each supported source is parsed independently. Missing inputs and malformed sources generate warnings. Fewer than two working core sources, a type conflict, an invalid lookup or excessive additions stop publication.
 * The merge keeps existing evidence and analyst priorities. New values start at P3 for review. Absence from a source does not withdraw an indicator. Review corrections, changes of ownership and outdated observations manually. No changes are pushed to a SIEM or a blocklist.
 * H (`reported`) and I (`review_by`) preserve supplied dates, with multiple dates separated by ` | `. A blank date means unknown. J (`snapshot`) is the last publication date of that row in UTC. These dates do not establish first or last activity.
-* Each accepted update is a single Git commit. Unchanged CSVs stay untouched. The source register tracks lookup membership, retaining the original context counts separately. `coverage.json` records coverage on changes, failures or recovery, and at least monthly. Check the Actions summary for each individual run.
+* The workflow publishes the coverage report on every successful check alongside any changes to the lookup and source register. Unchanged CSV rows retain their previous dates. The register tracks lookup membership and preserves the original context counts.
 
 ## Local checks
 

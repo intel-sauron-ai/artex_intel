@@ -6,6 +6,7 @@ import io
 import json
 import re
 import time
+import zipfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -35,10 +36,14 @@ BLOGS = {
     "AWS": "https://aws.amazon.com/blogs/security/",
     "SOP": "https://www.sophos.com/en-us/blog/",
     "NVISO": "https://blog.nviso.eu/",
+    "RECO": "https://www.reco.ai/blog/",
+    "DARK": "https://www.darktrace.com/blog/",
+    "PRE": "https://blog.previdian.com/",
 }
 INDEXES = {key: f"https://api.github.com/repos/{repo}/git/trees/{ref}?recursive=1"
            for key, (repo, ref) in REPOS.items()}
-INDEXES.update({key: base + ("feed" if key == "SOP" else "feed/") for key, base in BLOGS.items()})
+RSS_PATH = {"SOP": "feed", "RECO": "rss.xml", "DARK": "rss.xml", "PRE": "rss/"}
+INDEXES.update({key: base + RSS_PATH.get(key, "feed/") for key, base in BLOGS.items()})
 
 
 @dataclass(frozen=True)
@@ -47,6 +52,9 @@ class Feed:
     url: str
     parser: str
     citation: str
+    description: str = ""
+    published: str = ""
+    context: str = ""
 
 
 @dataclass(frozen=True)
@@ -56,6 +64,48 @@ class Observation:
     citation: str = ""
     reported: str = ""
     review: str = ""
+
+
+def article(key, url, title, published, context):
+    return Feed(key, url, key, url, title, published, context)
+
+
+def wiz_file(key, filename, title, context):
+    repo = "wiz-sec-public/wiz-research-iocs"
+    path = f"main/reports/{filename}.csv"
+    return Feed(key, f"{RAW}{repo}/{path}", "wiz_csv",
+                f"https://github.com/{repo}/blob/{path}", title, context=context)
+
+
+# Keep reviewed reports in scope after they roll out of RSS. Never request an IOC or a
+# URL supplied in an indicator row. All identifiers below are local register keys.
+SUPPLEMENTS = (
+    article("VC", "https://www.vulncheck.io/blog/hunting-for-artex",
+            "VulnCheck | Canary traffic with explicit ARTEX markers", "2026-12-21",
+            "ARTEX marker in historical canary traffic. Check ownership and request context."),
+    article("PRE", "https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/",
+            "Previdian | November ARTEX traffic", "2026-11-16",
+            "Historical honeypot source with an ARTEX marker. Correlate with request logs."),
+    article("PRE2", "https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/",
+            "Previdian | ARTEX-linked operation", "2026-11-27",
+            "Observed in ARTEX-linked honeypot traffic. Correlate with application logs."),
+    article("RECO", "https://www.reco.ai/blog/hunting-artex-what-reco-found",
+            "Reco | Exact user agents from SaaS investigations", "2026-12-22",
+            "ARTEX-related SaaS client. Research or authorized testing is possible."),
+    article("ES", "https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage",
+            "eSentire | Exact ARTEX clients only", "2026-12-01",
+            "ARTEX-named user agent. Corroborate with behavior and authorized test windows."),
+    article("DARK", "https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations",
+            "Darktrace | Three ARTEX investigations", "2026-11-18",
+            "Historical infrastructure associated with reported ARTEX activity. Confirm independently."),
+    article("WORKOS", "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+            "WorkOS | ARTEX research incident, client strings only", "2026-11-05",
+            "Seen in a researcher incident involving ARTEX. Client string alone is not evidence of abuse."),
+    wiz_file("WIZAG", "agentic_attacks_in_the_wild_iocs", "Wiz | Explicit ARTEX operator entries",
+             "Historical ARTEX operator address reported by Wiz. Check current ownership."),
+    wiz_file("WIZBO", "black_october_iocs", "Wiz | Explicit ARTEX and derivative entries",
+             "Wiz incident reporting includes possible ARTEX derivatives. Attribution uncertain."),
+)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -86,6 +136,35 @@ def short_id(prefix, url):
     return prefix + "_" + hashlib.sha256(url.encode()).hexdigest()[:12].upper()
 
 
+def archive_index(key, download):
+    """Fallback for unavailable GitHub tree APIs. Read ZIP member names only."""
+    repo, ref = REPOS[key]
+    payload = download(f"https://codeload.github.com/{repo}/zip/refs/heads/{ref}")
+    prefix = repo.split("/")[-1] + "-" + ref + "/"
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        tree = [{"type": "blob", "path": entry.filename[len(prefix):]}
+                for entry in archive.infolist()
+                if not entry.is_dir() and entry.filename.startswith(prefix)]
+    if not tree:
+        raise ValueError("unexpected publisher archive")
+    return json.dumps({"tree": tree}).encode()
+
+
+def find_reports(key, download):
+    try:
+        feeds = list(discover(key, download(INDEXES[key])))
+        if key in REPOS and not feeds:
+            raise ValueError("missing known reports")
+        return feeds, False
+    except (OSError, ValueError, KeyError):
+        if key not in REPOS:
+            raise
+        feeds = list(discover(key, archive_index(key, download)))
+        if not feeds:
+            raise ValueError("no ARTEX reports in archive")
+        return feeds, True
+
+
 def discover(key, data):
     """Never use a feed's arbitrary download URL, HTML link or IOC as a destination."""
     if key in REPOS:
@@ -106,14 +185,18 @@ def discover(key, data):
                 continue
             url = f"{RAW}{repo}/{ref}/{path}"
             citation = f"https://github.com/{repo}/blob/{ref}/{path}"
-            yield Feed(short_id(key, citation), url, key, citation)
+            match = re.match(r"(\d{4}-\d{2}-\d{2})-", path)
+            date = match[1] if key == "PAN" and match else ""
+            title = f"Unit 42 | {path.rsplit('/', 1)[-1]}" if key == "PAN" else ""
+            context = "Unit 42 ARTEX observation. Correlate with local telemetry before action." if key == "PAN" else ""
+            yield Feed(short_id(key, citation), url, key, citation, title, date, context)
     else:
         if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
             raise ValueError("unexpected XML declarations")
         items = ET.fromstring(data).findall("./channel/item")
         if not items:
             raise ValueError("no RSS items")
-        for item in items[:50]:
+        for item in items[:100]:
             url = (item.findtext("link") or "").strip()
             if (re.fullmatch(re.escape(BLOGS[key]) + r"[a-zA-Z0-9/_-]{1,220}", url)
                     and re.search(r"\bartex\b", url + " " + (item.findtext("title") or ""), re.I)):
@@ -171,22 +254,111 @@ def machine(key, text):
             if line.strip():
                 yield Observation("ip", line.strip())
     elif key == "PAN":
-        if "INDICATORS:" not in text or "artex" not in text.lower():
-            raise ValueError("missing Unit 42 indicators section")
-        kind = None
-        for line in text.split("INDICATORS:", 1)[1].splitlines():
-            line = line.strip()
-            if line.endswith(":"):
-                kind = None
-                if re.match(r"(?i)(?:artex[- ]related )?user[- ]agent", line):
-                    kind = "user_agent"
-                elif line.lower().startswith("ip addresses"):
-                    kind = "ip"
-                elif line.lower().startswith("sha256"):
-                    kind = "sha256"
-            elif kind and line:
-                value = line.removeprefix("- ")
-                yield Observation(kind, value if kind == "user_agent" else value.split()[0])
+        yield from unit42(text)
+    elif key == "wiz_csv":
+        kinds = {"IP Address": "ip", "User Agent": "user_agent", "Domain": "domain", "SHA256": "sha256"}
+        for row in records(text, {"Type", "Value", "Description"}):
+            # The source URL alone can mention ARTEX on unrelated, non-indicator rows.
+            if (row["Type"] in kinds and re.search(r"\bartex\b", row["Description"], re.I)
+                    and not re.search(r"\b(?:unrelated|unconfirmed|victim|example|not artex)\b", row["Description"], re.I)):
+                yield Observation(kinds[row["Type"]], row["Value"])
+
+
+IPV4 = re.compile(r"(?:[0-9]{1,3}\.){3}[0-9]{1,3}")
+
+
+def unit42(text):
+    parts = re.split(r"(?im)^[ \t]*(?:INDICATORS(?: OF COMPROMISE)?|IOCS):[ \t]*\r?$", text, maxsplit=1)
+    if len(parts) != 2 or not re.search(r"\bartex\b", parts[0], re.I):
+        raise ValueError("missing Unit 42 indicators section")
+    kind = "plain"
+    for raw in parts[1].splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if re.match(r"(?i)^(references|additional resources|notes|sources|details)\s*:", line):
+            break
+        if line.endswith(":"):
+            kind = "skip"
+            if re.match(r"(?i)(?:artex[- ]related )?user[- ]agent", line):
+                kind = "user_agent"
+            elif line.lower().startswith("ip addresses"):
+                kind = "ip"
+            elif line.lower().startswith(("sha256", "sha-256")):
+                kind = "sha256"
+            continue
+        value = re.sub(r"^[-*•]\s+", "", line).replace("[.]", ".")
+        if kind == "plain":
+            # Some reports put bare defanged addresses immediately below INDICATORS.
+            if IPV4.fullmatch(value):
+                yield Observation("ip", value)
+            elif len(value) in DIGESTS and re.fullmatch("[a-fA-F0-9]+", value):
+                yield Observation(DIGESTS[len(value)], value)
+        elif kind != "skip":
+            yield Observation(kind, value if kind == "user_agent" else value.split()[0])
+
+
+def table_rows(body, header):
+    """Match the entire header, excluding nearby tables for unrelated frameworks."""
+    for table in body.find_all("table"):
+        rows = [[c.get_text(" ", strip=True) for c in row.find_all(["td", "th"])]
+                for row in table.find_all("tr")]
+        if rows and rows[0] == header:
+            for row in rows[1:]:
+                if len(row) != len(header):
+                    raise ValueError("changed indicator table")
+                yield row
+            return
+    raise ValueError("missing indicator table")
+
+
+def supplemental(key, body):
+    text = body.get_text("\n", strip=True)
+    if not re.search(r"\bartex\b", text, re.I):
+        raise ValueError("missing ARTEX reference")
+    if key == "VC":
+        header = ["IP", "ASN", "Country", "Records", "Seen", "Targets", "Marker"]
+        for row in table_rows(body, header):
+            if re.search(r"tor exit|egress|shared proxy", row[1], re.I):
+                continue
+            for value in row[0].split(","):
+                yield Observation("ipv4", value.strip())
+    elif key == "PRE":
+        for row in table_rows(body, ["Source IP", "Marked Activity", "Records", "Indicator"]):
+            yield Observation("ipv4", row[0])
+    elif key == "PRE2":
+        for value, kind, context in table_rows(body, ["Indicator", "Type", "Context"]):
+            if kind == "IPv4" and IPV4.fullmatch(value.replace("[.]", ".")):
+                yield Observation("ipv4", value)
+            elif kind == "User agent" and "artex" in value.lower():
+                yield Observation("user_agent", value)
+    elif key == "ES":
+        for kind, value, source in table_rows(body, ["Type", "Indicator", "Source"]):
+            if kind == "User Agent (exact)" and "artex" in value.lower() and "poc" not in source.lower():
+                yield Observation("user_agent", value)
+    elif key == "WORKOS":
+        for kind, value in table_rows(body, ["Indicator Type", "Value"]):
+            if kind == "User-Agent":
+                yield Observation("user_agent", value)
+    elif key == "RECO":
+        section = text.split("6.1 Tripwire user agents")[-1].partition("6.2 Infrastructure")[0]
+        for line in section.splitlines():
+            fields = line.split(" | ")
+            if len(fields) >= 3 and fields[1] in {"ARTEX", "ARTEX API-recon scripts"}:
+                yield Observation("user_agent", fields[0])
+    elif key == "DARK":
+        _, marker, tail = text.partition("Indicators of compromise (IoCs)")
+        section, end, _ = tail.partition("\nReferences")
+        if not marker or not end:
+            raise ValueError("missing Darktrace section")
+        for line in section.splitlines():
+            if "[.]" not in line:
+                continue
+            value = line.replace("[.]", ".")
+            if IPV4.fullmatch(value):
+                yield Observation("ipv4", value)
+            elif re.fullmatch(r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}", value):
+                yield Observation("domain", value)
 
 
 # Only read exact entries in known IOC sections. Never scrape every IP in the page.
@@ -254,7 +426,7 @@ def blog_tables(doc):
 
 def parse(feed, data):
     key = feed.parser
-    if key in STATIC:
+    if key in STATIC or key == "wiz_csv":
         yield from machine(key, data.decode("utf-8-sig"))
     elif key == "FBI":
         if not data.startswith(b"%PDF"):
@@ -266,5 +438,7 @@ def parse(feed, data):
         body = doc.find("main") or doc.find("article") or doc
         if key == "blog":
             yield from blog_tables(body)
-        else:
+        elif key in REPORTS:
             yield from report(key, body.get_text("\n", strip=True))
+        else:
+            yield from supplemental(key, body)

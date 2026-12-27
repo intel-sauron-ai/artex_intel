@@ -14,7 +14,7 @@ import re
 from urllib.parse import urlsplit
 
 from publishers import (
-    DIGESTS, INDEXES, REPORTS, STATIC, Feed, Observation, discover, fetch, parse, short_id,
+    DIGESTS, INDEXES, REPORTS, STATIC, SUPPLEMENTS, Feed, Observation, fetch, find_reports, parse, short_id,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -110,9 +110,12 @@ def validate(rows, sources):
             "inconsistent source counts")
 
 
-def collect(sources, download=fetch):
+def collect(sources, download=fetch, *, diagnostics=None):
     feeds = {url: Feed(k, url, k, sources[k]["url"]) for k, url in {**STATIC, **REPORTS}.items()}
+    feeds.update({f.url: f for f in SUPPLEMENTS})
     errors, evidence, counts = {}, [], {}
+    diagnostics = diagnostics if diagnostics is not None else {}
+    diagnostics.update(indexes={}, inputs={})
 
     def failed(key, exc):
         # No untrusted publisher text in workflow commands or summaries.
@@ -120,33 +123,44 @@ def collect(sources, download=fetch):
         print(f"::warning::{key} skipped ({errors[key]}). Existing evidence retained.")
 
     with ThreadPoolExecutor(max_workers=5) as pool:
-        pending = {k: pool.submit(download, url) for k, url in INDEXES.items()}
+        pending = {k: pool.submit(find_reports, k, download) for k in INDEXES}
         for key, future in pending.items():
             try:
-                found = list(discover(key, future.result()))
+                found, fallback = future.result()
+                diagnostics["indexes"][key] = "archive" if fallback else "ok"
+                if fallback:
+                    print(f"::notice::{key} API index unavailable. Used publisher archive filenames.")
                 require(len(found) <= 40, "unexpected discovery volume")
                 for feed in found:
                     feeds.setdefault(feed.url, feed)
             except Exception as exc:
+                diagnostics["indexes"][key] = "failed"
                 failed("index_" + key, exc)
         pending = {f: pool.submit(download, f.url) for f in feeds.values()}
         for feed, future in pending.items():
+            diagnostics["inputs"][feed.key] = feed.citation
+            stage = "download"
             try:
                 found = set()
-                for item in parse(feed, future.result()):
+                data = future.result()
+                stage = "parse or validate"
+                for item in parse(feed, data):
                     kind, value = normalize(item.kind, item.value)
                     if item.citation:
                         check_url(item.citation)
                     dates(item.reported)
                     dates(item.review)
                     found.add(Observation(kind, value, item.citation, item.reported, item.review))
+                stage = "no recognized indicator rows"
                 require(found or feed.parser in ("SOP", "blog"), "missing IOC records")
+                stage = "volume check"
                 require(len(found) <= 20000, "excessive feed size")
                 counts[feed.key] = len(found)
                 evidence.extend((feed, obs) for obs in sorted(found, key=lambda x: (x.value, x.citation, x.reported, x.review)))
                 print(f"{feed.key}: {len(found)} exact observations")
             except Exception as exc:
                 failed(feed.key, exc)
+                errors[feed.key] += " during " + stage
     require(len(set(counts) & set(STATIC)) >= 2, "fewer than two core feeds succeeded, refusing publication")
     return evidence, errors, counts
 
@@ -163,7 +177,9 @@ def merge(rows, sources, evidence, today):
             label = "Via ThreatDefence | ARTEX-tagged report"
         else:
             sid = primary.setdefault(url, feed.key)
-            label = feed.key.split("_")[0] + " | ARTEX report"
+            label = feed.description or feed.key.split("_")[0] + " | ARTEX report"
+            if feed.published:
+                label += " (" + feed.published + ")"
         src = sources.setdefault(sid, dict(id=sid, description=label, url=url, lookup_values="0", context_values="0"))
         require(src["url"] == url, "source ID collision")
         value = obs.value
@@ -171,8 +187,8 @@ def merge(rows, sources, evidence, today):
             if obs.review and min(dates(obs.review)) < today:
                 continue
             rows[value] = dict(indicator=value, type=obs.kind, priority="P3",
-                               context="Reported ARTEX-related lead. Verify role and date before use.",
-                               attack="", source_id="", source_url=url, reported="", review_by="", snapshot=today)
+                               context=feed.context or "Reported ARTEX-related lead. Verify role and date before use.",
+                               attack="", source_id="", source_url=url, reported=feed.published, review_by="", snapshot=today)
         row = rows[value]
         require(row["type"] == obs.kind, "indicator type conflict")
         ids = row["source_id"].split()
@@ -201,29 +217,39 @@ def main(root, write, download=fetch, today=None):
     rows = read_table(root / "artex_iocs.csv", FIELDS)
     sources = read_table(root / "sources.csv", SOURCES)
     validate(rows, sources)
-    evidence, errors, counts = collect(sources, download)
+    diagnostics = {}
+    evidence, errors, counts = collect(sources, download, diagnostics=diagnostics)
+    original = set(rows)
     added, updated = merge(rows, sources, evidence, today)
     ordered = sorted(rows.values(), key=lambda r: (r["priority"], r["type"], r["indicator"]))
     expired = sum(any(d < today for d in dates(row["review_by"])) for row in ordered)
+    additions = Counter(sid for key, row in rows.items() if key not in original
+                        for sid in row["source_id"].split())
     summary = (f"ARTEX | {today} UTC | {len(rows)} unique | {added} added | {updated} enriched | "
                f"{expired} overdue for review | {len(counts)} inputs read | {len(errors)} failures")
     print(summary)
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
             print(summary, file=fh)
+            print("\n| Source | Exact observations | New keys cited |\n|---|---:|---:|", file=fh)
+            for key, total in sorted(counts.items()):
+                print(f"| {key} | {total} | {additions[key]} |", file=fh)
+            if not added and not updated:
+                print("\nNo new exact indicators or citations. The lookup is unchanged.", file=fh)
             for key, reason in sorted(errors.items()):
                 print(f"\n- Skipped {key} ({reason})", file=fh)
     if not write:
         return
     outputs = {"artex_iocs.csv": encode(ordered, FIELDS), "sources.csv": encode(sources.values(), SOURCES)}
-    # Issue a monthly coverage report even during quiet periods. Leave the CSV alone on no-op runs.
-    coverage_file = root / "coverage.json"
-    last = json.loads(coverage_file.read_bytes()) if coverage_file.exists() else {}
-    if last.get("checked_utc", "")[:7] != today[:7] or added or updated or last.get("failed") != errors:
-        status = dict(checked_utc=today, unique=len(rows), overdue=expired,
-                      priorities=dict(Counter(r["priority"] for r in ordered)),
-                      observations=counts, failed=errors)
-        outputs["coverage.json"] = (json.dumps(status, indent=2, sort_keys=True) + "\n").encode()
+    # Record every completed check separately from the dates of actual IOC changes.
+    now = dt.datetime.now(dt.timezone.utc)
+    status = dict(checked_utc=today, checked_at_utc=now.isoformat(timespec="seconds"),
+                  collection_status="partial" if errors else "complete",
+                  run_id=os.environ.get("GITHUB_RUN_ID"), unique=len(rows), overdue=expired,
+                  priorities=dict(Counter(r["priority"] for r in ordered)),
+                  added=added, enriched=updated, last_row_update=max(r["snapshot"] for r in ordered),
+                  new_keys_by_source=dict(additions), observations=counts, failed=errors, **diagnostics)
+    outputs["coverage.json"] = (json.dumps(status, indent=2, sort_keys=True) + "\n").encode()
     for name, data in outputs.items():
         path = root / name
         if not path.exists() or path.read_bytes() != data:
