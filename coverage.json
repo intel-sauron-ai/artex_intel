@@ -1,9 +1,9 @@
 {
-  "added": 60,
-  "checked_at_utc": "2026-12-27T12:55:08+00:00",
+  "added": 0,
+  "checked_at_utc": "2026-12-27T12:59:07+00:00",
   "checked_utc": "2026-12-27",
   "collection_status": "complete",
-  "enriched": 32,
+  "enriched": 0,
   "failed": {},
   "indexes": {
     "AWS": "ok",
@@ -62,17 +62,7 @@
     "ZGLOBAL": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"
   },
   "last_row_update": "2026-12-27",
-  "new_keys_by_source": {
-    "DARK": 2,
-    "ES": 5,
-    "PAN_7A6C68D5289B": 9,
-    "PRE": 8,
-    "PRE2": 2,
-    "RECO": 2,
-    "VC": 31,
-    "WIZBO": 1,
-    "WORKOS": 1
-  },
+  "new_keys_by_source": {},
   "observations": {
     "AHN": 20,
     "AWS": 20,
@@ -123,6 +113,6 @@
     "P2": 206,
     "P3": 3364
   },
-  "run_id": "52111618427",
+  "run_id": "52112067797",
   "unique": 3596
 }
