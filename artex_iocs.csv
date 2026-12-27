@@ -1,8 +1,8 @@
 indicator,type,priority,context,attack,source_id,source_url,reported,review_by,snapshot
 bloonspace.com,domain,P1,FOG0003 ZQAgent C2,T1095,S6 SIG,https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/,,,2026-12-20
-nginxmysql.com,domain,P1,BLOODALCHEMY C2,T1071,VP SIG TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-20
-sqlserver-sqlite.com,domain,P1,BLOODALCHEMY C2,T1071,VP TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-20
-www.ddduuuppp.com,domain,P1,BLOODALCHEMY C2,T1071,VP TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-20
+nginxmysql.com,domain,P1,BLOODALCHEMY C2,T1071,VP SIG TD12 DARK,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-27
+sqlserver-sqlite.com,domain,P1,BLOODALCHEMY C2,T1071,VP TD12 DARK,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-27
+www.ddduuuppp.com,domain,P1,BLOODALCHEMY C2,T1071,VP TD12 DARK,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-27
 46e6d7b5ed6f14b6d8d4de59d449e8d6,md5,P1,AdaptixC2 sample staged as msdtc.exe,T1036.005 T1105,CTU,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign,,,2026-12-20
 8211127a7bc385bc784822d22f69c426,md5,P1,ZQAgent sample,T1036.005 T1095,S6 SIG,https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/,,,2026-12-20
 97669d76529bc5efd4fa6506de13fb71,md5,P1,ZQAgent sample,T1036.005 T1095,S6 SIG,https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/,,,2026-12-20
@@ -71,8 +71,8 @@ zhzy999.net,domain,P2,"Payload delivery or related worm, attribution varies",T11
 177.104.169.18,ipv4,P2,"Related IIS worm infrastructure, ARTEX link unconfirmed",T1105,IIS SIG TD18,https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/,2026-11-20,2027-05-19,2026-12-20
 178.16.54.129,ipv4,P2,Storm-3358 ARTEX or C2 host,T1071 T1595,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
 185.209.178.153,ipv4,P2,Dosu incident source,T1190,S10 SIG,https://dosu.dev/security/incident-2026-11-02,,,2026-12-20
-192.121.47.20,ipv4,P2,Vapor Panda BLOODALCHEMY C2,T1071,VP SIG TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,2027-04-27,2026-12-20
-199.19.95.66,ipv4,P2,Storm-3358 WISP C2 in November 2026,T1071,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
+192.121.47.20,ipv4,P2,Vapor Panda BLOODALCHEMY C2,T1071,VP SIG TD12 DARK,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,2027-04-27,2026-12-27
+199.19.95.66,ipv4,P2,Storm-3358 WISP C2 in November 2026,T1071,FIN FBI SIG TD16 RL DARK,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-27
 199.19.95.67,ipv4,P2,Storm-3358 WISP C2 in November 2026,T1071,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
 199.19.95.68,ipv4,P2,Storm-3358 WISP C2 in November 2026,T1071,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
 203.160.133.172,ipv4,P2,Korean campaign host or proxy,T1090 T1595,CS FBI SIG TD15 RL,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/,2026-10-07,2027-04-05,2026-12-20
@@ -88,20 +88,20 @@ zhzy999.net,domain,P2,"Payload delivery or related worm, attribution varies",T11
 23.248.226.253,ipv4,P2,Korean campaign host or proxy,T1090 T1595,SIG ZGLOBAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
 23.248.226.254,ipv4,P2,Korean campaign host or proxy,T1090 T1595,SIG ZGLOBAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
 23.248.249.90,ipv4,P2,Korean campaign host or proxy,T1090 T1595,CS FBI SIG TD15 RL,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/,2026-10-07,2027-04-05,2026-12-20
-31.22.91.156,ipv4,P2,Amazon campaign using AI agents,T1595,S3 SIG RL,https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/,,,2026-12-20
+31.22.91.156,ipv4,P2,Amazon campaign using AI agents,T1595,S3 SIG RL PRE,https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/,,,2026-12-27
 31.77.229.35,ipv4,P2,Storm-3358 ARTEX or C2 host,T1071 T1595,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
 37.122.150.15,ipv4,P2,FOG0003 ZQAgent C2,T1095,S6 SIG,https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/,,,2026-12-20
 38.244.50.120,ipv4,P2,Korean campaign host or proxy,T1090 T1595,CS FBI SIG ZGLOBAL TD15 RL,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/,2026-10-07,2027-04-05,2026-12-20
 45.145.228.25,ipv4,P2,AWS activity reported by Datadog,T1580,AWS SIG TD01 TAL RL,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,2027-05-08,2026-12-20
-45.153.126.223,ipv4,P2,Vapor Panda BLOODALCHEMY C2,T1071,VP SIG TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,2027-04-27,2026-12-20
+45.153.126.223,ipv4,P2,Vapor Panda BLOODALCHEMY C2,T1071,VP SIG TD12 DARK,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,2027-04-27,2026-12-27
 45.249.89.172,ipv4,P2,Sophos financial campaign host or gateway,T1071,CTU,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign,,,2026-12-20
 56.10.188.158,ipv4,P2,Dosu incident source,T1190,S10 SIG,https://dosu.dev/security/incident-2026-11-02,,,2026-12-20
 82.158.88.233,ipv4,P2,AWS activity reported by Datadog,T1580,AWS SIG TD01 TAL RL,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,2027-05-08,2026-12-20
-85.11.167.52,ipv4,P2,Storm-3358 ARTEX or C2 host,T1071 T1595,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
+85.11.167.52,ipv4,P2,Storm-3358 ARTEX or C2 host,T1071 T1595,FIN FBI SIG TD16 RL DARK,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-27
 85.11.168.45,ipv4,P2,Storm-3358 ARTEX or C2 host,T1071 T1595,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
 85.202.161.25,ipv4,P2,Sophos financial campaign host or gateway,T1071,CTU,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign,,,2026-12-20
 88.229.22.232,ipv4,P2,AWS activity reported by Datadog,T1580,AWS SIG TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,2027-05-08,2026-12-20
-89.46.234.50,ipv4,P2,Vapor Panda BLOODALCHEMY C2,T1071,VP SIG TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,2027-04-27,2026-12-20
+89.46.234.50,ipv4,P2,Vapor Panda BLOODALCHEMY C2,T1071,VP SIG TD12 DARK,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,2027-04-27,2026-12-27
 91.92.240.238,ipv4,P2,Storm-3358 ARTEX or C2 host,T1071 T1595,FIN FBI SIG TD16 RL,https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/,2026-11-06,2027-05-05,2026-12-20
 085f53a1ce8c634ac7b0d63e42b56b15,md5,P2,"AhnLab staging directory artefact, possible dual use",T1105,SIG AHN,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
 0c501aca4fc29efe47f122ddc9c1af85,md5,P2,"AhnLab staging directory artefact, possible dual use",T1105,SIG AHN,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
@@ -206,30 +206,30 @@ antifox-selfupdate,user_agent,P2,"Framework or fork client string, easy to imper
 artex-17785/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,S10,https://dosu.dev/security/incident-2026-11-02,,,2026-12-20
 artex-agent,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD03,https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens,2026-11-19,,2026-12-20
 artex-assessment/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD21,https://github.com/BaaRai/ARTEX,2026-12-13,,2026-12-20
-artex-audit/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
+artex-audit/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
 artex-auth-pentest,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,,2026-12-20
 artex-canary-,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD02,https://github.com/ThreatDefence/agentic-attack-detections/issues/120,2026-12-11,,2026-12-20
-artex-enrich/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,MS S9 TD04,https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/,2026-11-15,,2026-12-20
-artex-i21861-canary,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
+artex-enrich/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,MS S9 TD04 RECO ES WORKOS,https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/,2026-11-15,,2026-12-27
+artex-i21861-canary,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
 artex-judge-r121,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD03,https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens,2026-11-19,,2026-12-20
-artex-pentest/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
-artex-readonly/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
-artex-spawn/1,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
+artex-pentest/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
+artex-readonly/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
+artex-spawn/1,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
 artex-update-check,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD21,https://github.com/BaaRai/ARTEX,2026-11-21,,2026-12-20
-artex-verify/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
-artex-worker/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
-artex/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD08,https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html,2026-11-17,,2026-12-20
-mozilla/5.0 (artex),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD05,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks,2026-11-18,,2026-12-20
+artex-verify/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
+artex-worker/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
+artex/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD08 ES,https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html,2026-11-17,,2026-12-27
+mozilla/5.0 (artex),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD05 ES,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks,2026-11-18,,2026-12-27
 mozilla/5.0 (artex-recon),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD06 PAN_0A9E159BEEB6,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt,2026-12-15,,2026-12-20
-mozilla/5.0 (compatible; artex/1.0),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,S9 TD08,https://research.cafesecurity.com/artex/indicators/,2026-11-17,,2026-12-20
-mozilla/5.0 (compatible; artexverify/1.0),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD07,https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/,2026-11-12,,2026-12-20
-mozilla/5.0 (spa-api-recon spider),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD05 PAN_0A9E159BEEB6,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks,2026-11-18,,2026-12-20
-mozilla/5.0 (spa-api-recon),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD04 PAN_0A9E159BEEB6,https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework,2026-11-15,,2026-12-20
-mozilla/5.0 (windows nt 10.0; win64; x64) artex-authorized-pentest,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
-mozilla/5.0 (x11; linux x86_64) artex-verify/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
-mozilla/5.0 artex,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-20
+mozilla/5.0 (compatible; artex/1.0),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,S9 TD08 WORKOS,https://research.cafesecurity.com/artex/indicators/,2026-11-17,,2026-12-27
+mozilla/5.0 (compatible; artexverify/1.0),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD07 ES,https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/,2026-11-12,,2026-12-27
+mozilla/5.0 (spa-api-recon spider),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD05 PAN_0A9E159BEEB6 RECO,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks,2026-11-18,,2026-12-27
+mozilla/5.0 (spa-api-recon),user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD04 PAN_0A9E159BEEB6 RECO,https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework,2026-11-15,,2026-12-27
+mozilla/5.0 (windows nt 10.0; win64; x64) artex-authorized-pentest,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
+mozilla/5.0 (x11; linux x86_64) artex-verify/1.0,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
+mozilla/5.0 artex,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,AWS TD01 ES,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/,2026-11-09,,2026-12-27
 nemesiis-cve-2026-142748-poc,user_agent,P2,"Public NemesIIS test client, check server response",T1190,INF,https://infrawatch.com/blog/artex-us-government-servers-nemesiis,,,2026-12-20
-norma/0.4,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,WIZ MS S9 TD09,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,2026-10-22,,2026-12-20
+norma/0.4,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,WIZ MS S9 TD09 WORKOS WIZBO,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,2026-10-22,,2026-12-27
 scopeweaver,user_agent,P2,"Framework or fork client string, easy to impersonate",T1595,TD04,https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework,2026-11-15,,2026-12-20
 0de14c77-b9b0-4137-9360-34878a929827,app_id,P3,"Legitimate ConnectWise integration, compare tenant and source",T1199 T1078.004,CW,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,,,2026-12-20
 24205314-2b89-4e07-a2a4-579e898a5640,app_id,P3,"Legitimate ConnectWise integration, compare tenant and source",T1199 T1078.004,CW,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,,,2026-12-20
@@ -266,6 +266,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 101.133.144.94,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 101.133.161.68,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 101.32.162.135,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+101.33.238.141,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
 101.33.244.27,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 101.34.219.251,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 101.34.61.25,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -324,6 +325,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 103.122.245.219,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.124.107.131,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.124.107.203,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+103.125.233.55,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 103.139.48.218,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.143.81.226,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 103.146.230.66,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -357,6 +359,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 103.27.108.213,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD05 RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-18,2027-05-17,2026-12-20
 103.27.80.145,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
 103.30.78.179,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+103.31.210.168,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 103.36.223.166,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.39.78.51,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 103.42.31.110,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -393,6 +396,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 103.48.132.7,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.48.132.8,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.48.132.9,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+103.52.155.138,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 103.72.98.156,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD19 TAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-13,2027-05-12,2026-12-20
 103.79.78.6,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 103.85.224.113,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -418,10 +422,11 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 104.168.63.146,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 104.168.63.75,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 104.192.80.202,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD18,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-20,2027-05-19,2026-12-20
-104.207.150.173,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG TAL RL,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
+104.207.150.173,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG TAL RL WIZAG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-27
 104.207.92.87,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 104.208.119.253,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 104.219.250.126,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+104.219.250.32,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 104.223.41.172,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 104.223.50.72,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
 104.223.55.96,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -463,6 +468,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 107.150.7.66,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.151.245.72,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.151.247.49,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+107.170.5.164,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 107.172.143.171,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.172.15.180,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.172.153.116,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -478,6 +484,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 107.174.88.180,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.175.114.51,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.175.137.83,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+107.175.209.73,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 107.175.32.157,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 107.175.48.3,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 108.165.147.226,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
@@ -530,6 +537,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 113.45.249.54,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 114.116.237.145,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 114.116.252.13,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+114.132.157.121,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
 114.132.173.37,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 114.132.225.190,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 114.134.184.247,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -613,6 +621,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 121.127.254.25,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 121.143.99.191,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 121.167.120.44,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+121.237.115.93,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 121.36.5.199,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 121.36.63.40,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 121.43.122.132,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -696,8 +705,11 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 129.80.215.35,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
 13.140.211.216,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 13.140.218.42,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+13.143.63.250,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
+13.208.246.26,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 13.70.6.65,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 130.12.171.248,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+130.12.6.88,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 130.162.153.236,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 130.49.213.104,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 130.94.10.192,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -806,6 +818,8 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 144.172.68.197,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 144.202.22.147,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 144.202.75.159,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+144.24.21.191,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
+144.31.221.127,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 144.31.4.135,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 144.34.153.31,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 144.91.91.205,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -824,6 +838,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 147.139.215.32,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 147.139.244.52,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 147.139.247.95,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+147.90.205.97,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 148.135.91.146,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 148.135.91.206,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 149.104.23.85,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1014,6 +1029,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 154.44.31.2,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 154.44.8.135,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 154.44.8.159,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+154.64.246.87,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 154.64.249.129,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 154.7.177.209,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 154.8.234.142,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1040,6 +1056,8 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 155.117.188.136,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 155.138.161.203,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 155.2.192.70,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+156.146.38.167,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
+156.146.38.170,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 156.224.19.142,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 156.225.16.117,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 156.225.23.102,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1273,6 +1291,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 156.239.40.216,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 156.239.8.231,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 156.240.236.18,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD05 RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-18,2027-05-17,2026-12-20
+156.243.226.127,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 156.245.247.122,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 156.247.40.47,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 156.254.6.60,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
@@ -1333,6 +1352,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 162.251.94.166,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 162.33.178.58,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 162.35.10.64,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+162.35.180.125,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 162.35.20.233,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 162.35.25.126,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 162.35.29.6,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1366,11 +1386,13 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 167.17.74.3,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 167.250.91.129,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 167.86.98.33,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+167.99.154.239,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 168.107.36.228,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 168.107.46.228,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 168.138.176.205,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 168.138.192.210,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD05 RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-18,2027-05-17,2026-12-20
 168.143.104.44,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
+168.144.161.93,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 168.144.27.106,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 168.93.199.186,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 168.93.199.230,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1451,6 +1473,8 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 178.63.238.206,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 178.72.246.229,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 178.77.217.52,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
+18.162.45.98,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
+18.166.15.165,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 18.166.240.152,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 18.216.44.64,ipv4,P3,"Community infrastructure lead, corroborate independently",T1595,TD26 RL,https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets,2026-11-13,2027-05-12,2026-12-20
 18.231.133.174,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
@@ -1494,6 +1518,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 182.255.81.62,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 182.92.80.241,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 183.1.65.106,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
+183.206.17.252,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
 185.119.19.187,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 185.125.50.112,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 185.130.104.182,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1540,7 +1565,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 186.241.81.21,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 186.241.92.116,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 186.244.208.116,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
-186.244.215.55,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+186.244.215.55,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL PRE,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-27
 186.244.231.141,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 186.244.231.206,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 186.244.231.3,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1584,6 +1609,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 191.124.5.20,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 191.187.225.252,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 191.217.210.1,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+191.217.210.48,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 191.217.210.60,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 191.218.224.71,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 191.40.46.50,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1614,7 +1640,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 192.238.238.29,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 192.238.244.213,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 192.238.245.64,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
-192.238.246.157,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
+192.238.246.157,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG WIZAG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-27
 192.238.253.25,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 192.238.253.30,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 192.238.253.98,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
@@ -1649,6 +1675,8 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 193.134.209.179,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 193.149.129.43,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 193.228.206.214,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
+193.29.139.210,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
+193.32.148.31,ipv4,P3,Observed in ARTEX-linked honeypot traffic. Correlate with application logs.,,PRE2,https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/,2026-11-27,,2026-12-27
 193.86.97.133,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 193.86.97.83,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 193.86.97.86,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
@@ -1790,6 +1818,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 209.38.44.23,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD19 TAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-13,2027-05-12,2026-12-20
 209.74.85.120,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 209.99.188.105,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+210.0.244.5,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 210.126.232.110,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 210.16.166.153,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 210.16.177.130,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -1811,6 +1840,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 212.49.22.46,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 212.64.32.60,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 212.81.208.106,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
+213.111.150.145,ipv4,P3,Historical infrastructure associated with reported ARTEX activity. Confirm independently.,,DARK,https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations,2026-11-18,,2026-12-27
 213.136.79.115,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 213.184.245.27,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 213.191.117.153,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
@@ -1883,6 +1913,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 27.50.63.50,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 27.50.63.70,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 27.50.63.82,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+3.111.51.43,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 3.112.255.206,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 3.27.234.136,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 3.36.106.91,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -2578,6 +2609,8 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 43.173.71.118,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 43.174.246.57,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 43.174.247.57,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+43.198.207.208,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
+43.198.88.220,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 43.226.38.128,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 43.226.44.160,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 43.230.171.150,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
@@ -2598,6 +2631,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 43.255.159.82,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 43.98.163.80,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 43.98.169.3,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+43.98.196.73,ipv4,P3,Historical infrastructure associated with reported ARTEX activity. Confirm independently.,,DARK,https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations,2026-11-18,,2026-12-27
 45.11.57.79,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 45.113.0.23,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 45.114.126.31,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -2657,6 +2691,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 45.45.218.210,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 45.5.45.97,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
 45.61.136.169,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+45.61.137.16,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
 45.61.137.82,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 45.63.121.217,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 45.64.52.67,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
@@ -2816,6 +2851,9 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 49.235.129.89,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 49.235.137.92,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 49.238.57.250,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
+49.77.53.44,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
+49.77.53.45,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
+49.77.53.54,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE PAN_7A6C68D5289B,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 5.104.85.237,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 5.104.86.108,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 5.175.184.249,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
@@ -2828,11 +2866,15 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 5.253.17.250,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 5.253.232.95,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 5.255.124.144,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+5.255.125.94,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 5.63.19.242,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+5.83.129.153,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
+5.83.129.90,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 50.17.15.138,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 50.236.159.26,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD18,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-20,2027-05-19,2026-12-20
 51.158.154.152,ipv4,P3,"Community infrastructure lead, corroborate independently",T1595,TD24 TAL RL,https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/,2026-11-02,2027-05-01,2026-12-20
 51.161.119.83,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+51.17.164.127,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 51.68.100.122,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 51.79.89.20,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 51.81.211.97,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -2850,6 +2892,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 54.169.128.248,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 54.39.104.225,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 54.39.111.91,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+58.213.79.138,ipv4,P3,Unit 42 ARTEX observation. Correlate with local telemetry before action.,,PAN_7A6C68D5289B,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,2026-12-21,,2026-12-27
 58.243.42.153,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
 59.110.170.234,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 59.126.49.238,ipv4,P3,FBI December advisory covering multiple AI frameworks,T1595,PSA TD22,https://www.ic3.gov/PSA/2026/PSA261205,2026-12-05,2027-06-03,2026-12-20
@@ -2881,6 +2924,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 64.177.40.175,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 64.177.42.200,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 64.188.17.213,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+64.188.91.99,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 64.20.61.134,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 64.224.17.148,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 64.224.17.47,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -2930,22 +2974,27 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 66.179.30.160,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 66.179.31.32,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
 66.179.31.77,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+66.42.81.86,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 66.94.127.97,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 67.43.152.207,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+68.115.218.87,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 68.166.169.20,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
+68.210.145.158,ipv4,P3,Historical honeypot source with an ARTEX marker. Correlate with request logs.,,PRE,https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,2026-11-16,,2026-12-27
 68.64.176.67,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 68.64.177.188,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 68.64.179.48,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 68.64.180.139,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 68.64.183.127,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 68.68.249.198,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
-68.68.250.114,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
+68.68.250.114,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG WIZAG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-27
 69.12.78.58,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 69.12.91.69,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 69.165.65.164,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+69.33.88.36,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 69.48.203.140,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 69.8.133.253,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 69.80.225.15,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+70.36.107.74,ipv4,P3,Wiz incident reporting includes possible ARTEX derivatives. Attribution uncertain.,,WIZBO,https://github.com/wiz-sec-public/wiz-research-iocs/blob/main/reports/black_october_iocs.csv,,,2026-12-27
 71.83.165.60,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 72.11.140.243,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 72.18.215.15,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -2958,6 +3007,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 74.82.199.230,ipv4,P3,"Bitrise campaign source, confidence varies",T1190,S7 SIG,https://bitrise.io/artex-incident-report,,,2026-12-20
 76.13.169.197,ipv4,P3,Wiz cloud activity across multiple frameworks,T1078.004,S4 SIG,https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks,,,2026-12-20
 77.113.160.39,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
+77.239.124.140,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 77.247.127.210,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
 77.42.39.177,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD19 TAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-13,2027-05-12,2026-12-20
 78.232.58.49,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -3024,6 +3074,7 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 8.216.61.75,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 8.217.226.218,ipv4,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG TD19 TAL RL,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-13,2027-05-12,2026-12-20
 8.218.140.85,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
+8.218.73.74,ipv4,P3,ARTEX marker in historical canary traffic. Check ownership and request context.,,VC,https://www.vulncheck.io/blog/hunting-for-artex,2026-12-21,,2026-12-27
 8.219.175.149,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 8.219.65.226,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,RL,https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/ReveringLabs_IOCs_artex.csv,,,2026-12-20
 8.220.214.128,ipv4,P3,"Infrastructure inventory only, may be authorised or reassigned",T1595,TAL RL,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt,,,2026-12-20
@@ -3504,6 +3555,10 @@ xcai.pro,domain,P3,"Shared API or AI gateway, investigate unusual callers only",
 240e:3b2:195a:8b20:b282:e2ff:fe48:d1ca,ipv6,P3,"CISA mixed infrastructure, review historical ownership",T1595,SIG,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,,,2026-12-20
 49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068,sha256,P3,Legitimate GameHook executable. Check renamed binary and adjacent DLL,T1574.001 T1036.005,VP SIG TD12,https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/,2026-10-29,,2026-12-20
 8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b,sha256,P3,"Console icon, deployment only",T1583.003,SIG S9 TD05,https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR,2026-11-18,,2026-12-20
+artex-cve2026-133968,user_agent,P3,Observed in ARTEX-linked honeypot traffic. Correlate with application logs.,,PRE2,https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/,2026-11-27,,2026-12-27
+artex-nuclei-fingerprint/1.0,user_agent,P3,ARTEX-named user agent. Corroborate with behavior and authorized test windows.,,ES,https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage,2026-12-01,,2026-12-27
+artex-ro-probe/1.0,user_agent,P3,ARTEX-named user agent. Corroborate with behavior and authorized test windows.,,ES,https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage,2026-12-01,,2026-12-27
+artex-security-test/1.0,user_agent,P3,ARTEX-named user agent. Corroborate with behavior and authorized test windows.,,ES,https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage,2026-12-01,,2026-12-27
 "aws-cli/1.46.1 md/botocore#1.43.62 ua/2.1 os/linux#6.8.0-147-generic md/arch#x86_64 lang/python#3.12.14 md/pyimpl#cpython m/b,z,d cfg/retry-mode#legacy botocore/1.43.62",user_agent,P3,"Common or self-described client, require corroboration",T1595,WIZ,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,,,2026-12-20
 azure-toolkit/1.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,CW TD10,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,2026-10-21,,2026-12-20
 "boto3/1.43.112 md/botocore#1.43.112 ua/2.1 os/linux#6.8.0-147-generic md/arch#x86_64 lang/python#3.12.14 md/pyimpl#cpython m/n,z,b,d cfg/retry-mode#legacy botocore/1.43.112",user_agent,P3,"Common or self-described client, require corroboration",T1595,WIZ,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,,,2026-12-20
@@ -3515,6 +3570,10 @@ curl/8.18.0,user_agent,P3,"Common or self-described client, require corroboratio
 fuzz faster u fool v2.1.0-dev,user_agent,P3,"Common or self-described client, require corroboration",T1595,PAN,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt,,,2026-12-20
 infra-hunt/1.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,S9,https://research.cafesecurity.com/artex/indicators/,,,2026-12-20
 mozilla/5.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,WIZ,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,,,2026-12-20
+mozilla/5.0 (compatible; artex-crawl/1.0),user_agent,P3,ARTEX-related SaaS client. Research or authorized testing is possible.,,RECO,https://www.reco.ai/blog/hunting-artex-what-reco-found,2026-12-22,,2026-12-27
+mozilla/5.0 (compatible; artex-fp/1.0),user_agent,P3,ARTEX-named user agent. Corroborate with behavior and authorized test windows.,,ES,https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage,2026-12-01,,2026-12-27
+mozilla/5.0 (compatible; artex-subfinder-mcp/1.0),user_agent,P3,ARTEX-named user agent. Corroborate with behavior and authorized test windows.,,ES,https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage,2026-12-01,,2026-12-27
+mozilla/5.0 (compatible; infra-hunt/1.0),user_agent,P3,Seen in a researcher incident involving ARTEX. Client string alone is not evidence of abuse.,,WORKOS,https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident,2026-11-05,,2026-12-27
 mozilla/5.0 (security-testing; authorized),user_agent,P3,"Common or self-described client, require corroboration",T1595,PAN,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt,,,2026-12-20
 mozilla/5.0 (windows nt 10.0; win64; x64),user_agent,P3,"Common or self-described client, require corroboration",T1595,INF WIZ,https://infrawatch.com/blog/artex-us-government-servers-nemesiis,,,2026-12-20
 mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36,user_agent,P3,"Common or self-described client, require corroboration",T1595,WIZ,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,,,2026-12-20
@@ -3529,9 +3588,10 @@ mozilla/5.0 (windows nt 10.0; win64; x64) chrome/124.0,user_agent,P3,"Common or 
 mozilla/5.0 (windows nt 10.0; win64; x64) chrome/124.0 safari/537.36,user_agent,P3,"Common or self-described client, require corroboration",T1595,WIZ,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,,,2026-12-20
 mozilla/5.0 (windows nt 10.0; win64; x64) recon-audit,user_agent,P3,"Common or self-described client, require corroboration",T1595,PAN,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt,,,2026-12-20
 "mozilla/5.0 (x11; linux x86_64) applewebkit/537.36 (khtml, like gecko) chrome/124.0 safari/537.36",user_agent,P3,"Common or self-described client, require corroboration",T1595,WIZ,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,,,2026-12-20
+mozilla/5.0 artex-spray/1.0,user_agent,P3,ARTEX-related SaaS client. Research or authorized testing is possible.,,RECO,https://www.reco.ai/blog/hunting-artex-what-reco-found,2026-12-22,,2026-12-27
 python-requests/2.31.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,CW,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,,,2026-12-20
 python-requests/2.32.5,user_agent,P3,"Common or self-described client, require corroboration",T1595,PAN,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt,,,2026-12-20
 python-requests/2.34.2,user_agent,P3,"Common or self-described client, require corroboration",T1595,CW WIZ PAN_0A9E159BEEB6,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,,,2026-12-20
 python-urllib/3.12,user_agent,P3,"Common or self-described client, require corroboration",T1595,CW WIZ,https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/,,,2026-12-20
 reconprobe/1.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,TD09,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors,2026-10-22,,2026-12-20
-verify-911-probe/1.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,S9,https://research.cafesecurity.com/artex/indicators/,,,2026-12-20
+verify-911-probe/1.0,user_agent,P3,"Common or self-described client, require corroboration",T1595,S9 WORKOS,https://research.cafesecurity.com/artex/indicators/,,,2026-12-27

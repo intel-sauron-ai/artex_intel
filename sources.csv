@@ -74,3 +74,13 @@ TD27,Via ThreatDefence | ThreatDefence review of the AntiFox source code,https:/
 TD28,Via ThreatDefence | ThreatDefence review of open container registries in internet scan data,https://github.com/ThreatDefence/agentic-attack-detections/tree/main/behaviors,0,1
 TD29,Via ThreatDefence | Microsoft Threat Intelligence,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/,21,6
 PAN_0A9E159BEEB6,PAN | ARTEX report,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt,4,0
+VC,VulnCheck | Canary traffic with explicit ARTEX markers (2026-12-21),https://www.vulncheck.io/blog/hunting-for-artex,31,0
+PRE,Previdian | November ARTEX traffic (2026-11-16),https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/,10,0
+PRE2,Previdian | ARTEX-linked operation (2026-11-27),https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/,2,0
+RECO,Reco | Exact user agents from SaaS investigations (2026-12-22),https://www.reco.ai/blog/hunting-artex-what-reco-found,5,0
+ES,eSentire | Exact ARTEX clients only (2026-12-01),https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage,19,0
+DARK,Darktrace | Three ARTEX investigations (2026-11-18),https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations,10,0
+WORKOS,"WorkOS | ARTEX research incident, client strings only (2026-11-05)",https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident,5,0
+WIZAG,Wiz | Explicit ARTEX operator entries,https://github.com/wiz-sec-public/wiz-research-iocs/blob/main/reports/agentic_attacks_in_the_wild_iocs.csv,3,0
+WIZBO,Wiz | Explicit ARTEX and derivative entries,https://github.com/wiz-sec-public/wiz-research-iocs/blob/main/reports/black_october_iocs.csv,2,0
+PAN_7A6C68D5289B,Unit 42 | 2026-12-21-ARTEX-agent-prompts-and-attacks.txt (2026-12-21),https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt,9,0
