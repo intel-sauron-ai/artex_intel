@@ -1,10 +1,12 @@
 {
   "added": 0,
-  "checked_at_utc": "2026-12-30T18:59:58+00:00",
-  "checked_utc": "2026-12-30",
-  "collection_status": "complete",
+  "checked_at_utc": "2026-12-31T01:08:40+00:00",
+  "checked_utc": "2026-12-31",
+  "collection_status": "partial",
   "enriched": 0,
-  "failed": {},
+  "failed": {
+    "VC": "ValueError during download"
+  },
   "indexes": {
     "AWS": "ok",
     "DARK": "ok",
@@ -99,7 +101,6 @@
     "SOP": 0,
     "TAL": 2546,
     "TD": 286,
-    "VC": 31,
     "VP": 9,
     "WIZ": 25,
     "WIZAG": 3,
@@ -113,6 +114,6 @@
     "P2": 206,
     "P3": 3364
   },
-  "run_id": "52818581731",
+  "run_id": "52876164170",
   "unique": 3596
 }
