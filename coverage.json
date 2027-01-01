@@ -1,6 +1,6 @@
 {
   "added": 0,
-  "checked_at_utc": "2027-01-01T13:04:02+00:00",
+  "checked_at_utc": "2027-01-01T18:57:12+00:00",
   "checked_utc": "2027-01-01",
   "collection_status": "partial",
   "enriched": 0,
@@ -12,12 +12,12 @@
     "DARK": "ok",
     "MS": "ok",
     "NVISO": "ok",
-    "PAN": "archive",
+    "PAN": "ok",
     "PRE": "ok",
     "RECO": "ok",
-    "SIG": "archive",
+    "SIG": "ok",
     "SOP": "ok",
-    "TAL": "archive"
+    "TAL": "ok"
   },
   "inputs": {
     "AHN": "https://asec.ahnlab.com/en/95845/",
@@ -114,6 +114,6 @@
     "P2": 206,
     "P3": 3364
   },
-  "run_id": "53142323230",
+  "run_id": "53184109377",
   "unique": 3596
 }
