@@ -1,7 +1,7 @@
 {
   "added": 0,
-  "checked_at_utc": "2027-01-01T18:57:12+00:00",
-  "checked_utc": "2027-01-01",
+  "checked_at_utc": "2027-01-02T01:09:21+00:00",
+  "checked_utc": "2027-01-02",
   "collection_status": "partial",
   "enriched": 0,
   "failed": {
@@ -114,6 +114,6 @@
     "P2": 206,
     "P3": 3364
   },
-  "run_id": "53184109377",
+  "run_id": "53227434576",
   "unique": 3596
 }
